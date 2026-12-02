@@ -152,7 +152,7 @@ contracts/        Dart–TS ortak birim tanımları ve hash test vektörleri
 | bb4e9f1 | **AuthService** uygulama boyunca tek örnek |
 | 5dcf600 | **Verilerimi indir (KVKK):** Profil > Hesap; uygulamanın okuyabildiği tüm veri tek JSON; dosyada olmayanlar ve nedenleri yazılı |
 
-**Test sayıları:** sunucu 139, kural 26, Flutter 171. Son CI yeşil.
+**Test sayıları:** sunucu 139, kural 26, Flutter 176. Son CI yeşil.
 
 ### Tutarlılık denetimi
 
@@ -170,6 +170,12 @@ contracts/        Dart–TS ortak birim tanımları ve hash test vektörleri
 - `deneme-gradle9` (gece-calismasi üstünde; `gecis-paketler`'e alındı ve tam yerleşik Kotlin'e geçildi): AGP 9.0.1 + Gradle 9.1.0, geçici köprü (`android.builtInKotlin=false`, `android.newDsl=false`, `kotlin-android` duruyor). Debug ve imzalı release APK derlendi; Flutter'ın "yakında desteklenmeyecek" uyarıları kalktı. Tam geçiş için `cloud_functions`, `share_plus`, `shared_preferences_android` eklentilerinin yerleşik Kotlin destekli sürümleri gerekir.
 - **Canlıya kurulmayı bekleyen:** yok (25 Kasım itibarıyla kod ve canlı aynı).
 - **Mağaza kontrolü:** release APK'daki yerel kütüphanelerin hepsi 16 KB sayfa boyutuna hizalı (ELF yükleme bölümleri 0x4000 ya da 0x10000, `zipalign -P 16` temiz). Play'in Android 15 şartı karşılanıyor.
+### 2 Aralık (`gelistirme-aralik` dalı, `main`'e PR bekliyor)
+
+- `4d076ca` test listesinin başına "Sırada bekleyen testler" (adım adım).
+- `23ab0c0` rehberden kişi seçme: özel defter adı telefonun kişi seçicisiyle doldurulur; rehber izni yok (`READ_CONTACTS` APK'da yok), yalnızca ad gelir.
+- `200f097` sunucu modüler `firebase-admin` API'si (13.10'da kalındı).
+
 ### Paket geçişi (`gecis-paketler`, 25 Kasım)
 
 - **Yükseltilenler:** FlutterFire (core 5, auth 7, firestore 7, functions 7, messaging 17, crashlytics 6), `share_plus` 13, `shared_preferences_android` 2.5, `google_sign_in` 7, AGP 9.0.1, Gradle 9.1.0. Sunucu: `firebase-functions` 7.4, `firebase-admin` 13.10.
@@ -196,11 +202,9 @@ contracts/        Dart–TS ortak birim tanımları ve hash test vektörleri
    - (Çözüldü: hatırlatma tekrar denemesi ve 09:00 push gecikmesi `1d1e352`; `AuthService` tek örnek `bb4e9f1`.)
 6. **Özellikler** (sırayı kullanıcı belirleyecek):
    - Ek dosya.
-   - Gelen kutusunda toplu onay.
-   - Çevrimdışı şeridinin bekleme süreleri (8/3/2 sn) gerçek cihazda uçak moduyla denenip gerekirse ayarlanacak.
-   - SMS OTP (web onayının güçlü sürümü) ve rehberden kişi seçici.
+   - SMS OTP (web onayının güçlü sürümü).
    - iOS: entitlements, AASA, Google iOS istemcisi, hedef sürüm 13, Apple ile giriş, privacy manifest.
-   - google_sign_in 7 + FlutterFire büyük sürüm geçişi, Gradle/AGP 9.
+   - `firebase-admin` 14: kod hazır (modüler API, `200f097`); `firebase-functions-test` 14'ü destekleyince yükseltilecek. Push'un FID'e geçişi de buna bağlı (bkz. Paket geçişi).
    - Fonksiyonları sürekli açık tutma (`minInstances`): kullanıcı "şimdilik hayır" dedi.
    - Yasal karar Avrupa'da yeni bir Firebase projesi gerektirirse bölge yeniden ele alınacak.
 7. **Sonraki fazlar:** Faz 4 Plus abonelik, Faz 5 KOBİ modülü.
