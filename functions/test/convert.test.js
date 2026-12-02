@@ -1,5 +1,6 @@
 // Özel defteri ortak deftere taşıma: açık bakiye (vadeleriyle) karşı tarafın
 // onayına gider, özel defter arşivlenir, özel notlar istenmedikçe gitmez.
+const {getAuth} = require("firebase-admin/auth");
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
@@ -176,7 +177,7 @@ describe("convertPrivateLedger", () => {
 
   it("aynı anda iki kişiye taşınırsa ikisi de gerçek hedefi döner",
     async () => {
-      await require("firebase-admin").auth().createUser(
+      await getAuth().createUser(
         {uid: "veli", email: "veli@example.com", emailVerified: true});
       await db.collection("users").doc("veli").set({adSoyad: "Veli"});
       const privateId = await privateLedger();

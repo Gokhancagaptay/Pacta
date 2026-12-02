@@ -5,7 +5,7 @@ import {
 } from "firebase-admin/firestore";
 import {onCall} from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
-import {admin, db} from "../common/firebase";
+import {auth, db} from "../common/firebase";
 import {deleteQuery} from "../common/queries";
 import {OPTS, requireRecentLogin} from "./callable";
 import {Ledger, Side, otherSide, sideOf} from "./model";
@@ -260,9 +260,9 @@ export async function removeAccount(
   await marker.set(
     {deletedAt: FieldValue.serverTimestamp(), reason, pending: true},
     {merge: true});
-  await ignoreMissingUser(admin.auth().revokeRefreshTokens(uid));
+  await ignoreMissingUser(auth().revokeRefreshTokens(uid));
   const summary = await deleteAccountData(uid);
-  await ignoreMissingUser(admin.auth().deleteUser(uid));
+  await ignoreMissingUser(auth().deleteUser(uid));
   // Silme sürerken açılmış olabilecek defterler için son tarama.
   await settleLedgers(uid);
   await marker.update({

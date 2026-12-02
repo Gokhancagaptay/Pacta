@@ -4,6 +4,29 @@
 telefon kullanın; bildirimler ancak öyle görülür. ⭐ en kritik olanlar.
 Sorun bulursanız: ekran adı, ne yaptınız, ne oldu, varsa ekran görüntüsü.
 
+## ⏳ Sırada bekleyen testler (2 Aralık itibarıyla)
+
+Bunlar yalnızca telefonda yapılabiliyor. Sırayı izlersen hesaplar arasında az gidip gelirsin: yeni bir test hesabı aç, testleri onunla yap, en sonda o hesabı sil, kendi hesabına dön.
+
+**Hazırlık:** Gmail'de `+` takma adı kullan; e-postalar aynı gelen kutusuna düşer ama Firebase bunları farklı adres sayar. Ör. adresin `ornek@gmail.com` ise yeni hesap için `ornek+kayit1@gmail.com`, web onayında "arkadaş" için `ornek+web1@gmail.com`. Doğrulama e-postası **kod değil bağlantı** içerir; birkaç dakika sürebilir, Spam / Promosyonlar klasörüne bak (`pacta-76686` diye ara).
+
+- [x] **A. Yeni hesapla kayıt** (2 Aralık): Profil > Çıkış yap > Kayıt ol > `+kayit1` adresi, 8+ karakter şifre, koşullar kutusu > e-postadaki bağlantı > Pacta'ya dön, kendiliğinden ana sayfa; koşullar ekranı tekrar çıkmıyor. Doğrulama e-postası geç geldi.
+- [ ] **B. ⭐ Web onayı (gerçek e-postayla):**
+  1. Kişiler > kişi ekle > "Uygulaması olmayan biri" > ad > Özel defter aç. (2 Aralık: tamam)
+  2. Kayıt ekle > Borç verdim > 100 > açıklama "Web testi" > Kaydet.
+  3. Defterde kaydı aç > **Karşı taraftan onay iste** > e-posta alanı boş > **Link oluştur ve paylaş** > WhatsApp'ta kendine gönder (ya da Kopyala).
+  4. Linki bilgisayarda (tercihen gizli pencere) aç: yalnızca gönderenin adı görünür, tutar görünmez.
+  5. `+web1` adresini yaz > bağlantı gönder > e-postadaki bağlantıya **aynı tarayıcıda** tıkla: tutar, tarih, açıklama görünür.
+  6. İtiraz et > "Tutar yanlış", önerilen 80 > gönder: "İtirazınız iletildi".
+  7. Telefonda: bildirim gelir; kayıtta mor "Karşı taraf itiraz etti" kartı (gerekçe, önerilen tutar, gizlenmiş e-posta).
+  8. Ek: aynı linki tekrar aç ("yanıtlandı"), başka e-postayla aç ("başka adrese bağlı"), "Onay linkini yeniden gönder" sonrası eski link "yenilendi".
+  - **Açık soru (2 Aralık):** "Karşı taraftan onay iste" düğmesi kayda Kişiler'den girince görünüp ana ekrandan girince görünmedi. Kodda iki yol aynı ekranı açıyor; düğme yalnızca kayıt web'de onaylandıysa ya da düzeltildiyse gizlenir. Ana ekrandan açılan kaydın ekran görüntüsüyle yeniden bakılacak.
+- [ ] **C. QR ile kişi ekleme:** Claude'a "QR testi" de, test hesabı B'nin QR'ı bilgisayar ekranına gelsin > Kişiler > kişi ekle > QR okut > "Test Bora" görünür > Ekle.
+- [ ] **D. Uygulama kilidi:** Profil > Uygulama kilidi aç (parmak izi / PIN ister) > uygulamayı kapatıp aç: içerik görünmeden kilit gelir > son uygulamalarda önizleme gizli, kilit açıkken ekran görüntüsü alınamaz > testten sonra kilidi kapat.
+- [ ] **E. ⭐ Hesap silme (yalnızca test hesabıyla, en son):** Profil > Hesabı sil > şifreyle yeniden doğrula > sil > giriş ekranı > aynı bilgilerle giriş olmuyor. Claude'a "silme bitti" de: B tarafında "Silinmiş kullanıcı" ve kapalı defter kontrol edilir.
+- [ ] **F. Kendi hesabına dönüş:** Google ile girişte **Gökhan** hesabını seç (telefonda "Gs Vsjs" test hesabı açık kalmıştı; bildirimlerin yeniden bu telefona gelmesi için).
+- [ ] **G. Dönemli PDF'in görünümü** ve **Bildirimler > Tümünü sil** (13. bölümden kalan iki madde).
+
 ## 0. Hazırlık
 - [ ] Yeni `app-release.apk` kuruldu (debug APK değil).
 - [ ] Koşullar ekranı her hesapta bir kez çıkıyor; kabulden sonra bir daha çıkmıyor.

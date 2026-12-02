@@ -1,6 +1,6 @@
 import {FieldValue} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
-import {admin, db} from "./firebase";
+import {db, messaging} from "./firebase";
 
 /** Cihazın artık geçerli olmadığını gösteren FCM hataları. */
 const DEAD_TOKEN_CODES = new Set([
@@ -33,7 +33,7 @@ export async function sendPushNotification(
       logger.warn(`[push] FCM token yok, atlandı: ${toUserId}`);
       return;
     }
-    const result = await admin.messaging().sendEachForMulticast({
+    const result = await messaging().sendEachForMulticast({
       tokens,
       notification: {title, body},
       data,

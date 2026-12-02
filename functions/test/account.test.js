@@ -1,6 +1,7 @@
 // Hesap silme: kişisel veriler silinir, ortak geçmiş karşı tarafta takma
 // adla ("Silinmiş kullanıcı") kalır, açık kayıtlar kapanır; iki taraf da
 // silerse defter tamamen silinir.
+const {getAuth} = require("firebase-admin/auth");
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
@@ -28,7 +29,7 @@ const stale = () => ({authTime: Math.floor(Date.now() / 1000) - 3600});
 const exists = async (path) => (await db.doc(path).get()).exists;
 
 const authGone = (uid) => assert.rejects(
-  require("firebase-admin").auth().getUser(uid),
+  getAuth().getUser(uid),
   (e) => e.code === "auth/user-not-found");
 
 describe("deleteAccount", () => {
@@ -39,7 +40,7 @@ describe("deleteAccount", () => {
     await rejectsWith(call(fns.deleteAccount, null, {}), "unauthenticated");
     assert.equal(await exists("users/ali"), true);
     assert.equal(await exists("deletedAccounts/ali"), false);
-    await require("firebase-admin").auth().getUser("ali");
+    await getAuth().getUser("ali");
   });
 
   it("kişisel veri silinir, ortak geçmiş karşı tarafta takma adla kalır",

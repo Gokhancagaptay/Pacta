@@ -1,6 +1,7 @@
 // Günlük bakım: 30 günde doğrulanmamış e-posta hesapları, saklama süresi
 // (10 yıl) dolan kapalı ortak defterler ve 90 günden eski bildirimler
 // silinir; diğer her şey kalır.
+const {getAuth} = require("firebase-admin/auth");
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -28,7 +29,7 @@ const exists = async (path) => (await db.doc(path).get()).exists;
 
 describe("runMaintenance", () => {
   it("30 günü geçen doğrulanmamış şifreli hesabı siler", async () => {
-    const auth = require("firebase-admin").auth();
+    const auth = getAuth();
     await auth.createUser({
       uid: "eski", email: "eski@example.com", password: "gizli-123456",
       emailVerified: false,
@@ -164,7 +165,7 @@ describe("yarım kalan hesap silme", () => {
     assert.equal((await ledgerDoc(ledgerId)).exists, false);
     const marker = await db.doc("deletedAccounts/ali").get();
     assert.equal(marker.get("pending"), false);
-    await assert.rejects(require("firebase-admin").auth().getUser("ali"),
+    await assert.rejects(getAuth().getUser("ali"),
       (e) => e.code === "auth/user-not-found");
   });
 });

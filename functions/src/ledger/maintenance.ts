@@ -5,7 +5,7 @@ import {
 } from "firebase-admin/firestore";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import * as logger from "firebase-functions/logger";
-import {admin, db, REGION} from "../common/firebase";
+import {auth, db, REGION} from "../common/firebase";
 import {RemovalReason, removeAccount} from "./account";
 import {AuditProblem, auditStoredLedger} from "./audit";
 import {purgeWebData} from "./web";
@@ -81,7 +81,7 @@ async function purgeUnverified(now: Date): Promise<PurgeResult> {
   const result = {removed: 0, failed: 0};
   let pageToken: string | undefined;
   do {
-    const page = await admin.auth().listUsers(1000, pageToken);
+    const page = await auth().listUsers(1000, pageToken);
     for (const user of page.users) {
       const byPassword = user.providerData
         .some((p) => p.providerId === "password");

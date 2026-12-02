@@ -8,7 +8,7 @@ import {
 import {CallableRequest, onCall} from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
 import {z} from "zod";
-import {admin, db} from "../common/firebase";
+import {auth, db} from "../common/firebase";
 import {deleteQuery} from "../common/queries";
 import {formatMinor} from "./assets";
 import {OPTS, Id, consumeDaily, fail, parse, requireUid} from "./callable";
@@ -290,7 +290,7 @@ export async function removeGuest(uid: string): Promise<boolean> {
   }
   if (!profile.exists && ledgers.empty) {
     try {
-      await admin.auth().deleteUser(uid);
+      await auth().deleteUser(uid);
     } catch (error) {
       if ((error as {code?: string}).code !== "auth/user-not-found") {
         throw error;
