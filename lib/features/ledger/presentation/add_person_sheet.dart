@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
@@ -6,6 +7,7 @@ import '../../../core/ui/widgets.dart';
 import '../application/providers.dart';
 import '../data/ledger_repository.dart';
 import '../domain/pacta_code.dart';
+import 'contact_picker.dart';
 import 'contacts_ui.dart';
 
 /// Kişi ekler; açılan (ya da zaten var olan) defterin kimliğini döner.
@@ -46,6 +48,20 @@ class _AddPersonSheetState extends ConsumerState<AddPersonSheet> {
 
   /// Davet paylaşılamadıysa: e-posta alanının değil kısayolların altında.
   String? _inviteError;
+
+  /// Özel defter adını telefonun rehberinden doldurur.
+  Future<void> _pickContact() async {
+    try {
+      final name = await ref.read(contactNamePickerProvider)();
+      if (!mounted || name == null) return;
+      setState(() {
+        _name.text = name;
+        _nameError = null;
+      });
+    } on PlatformException {
+      if (mounted) setState(() => _nameError = 'Rehber açılamadı.');
+    }
+  }
 
   void _fail(String message) => setState(() {
     _busy = false;
@@ -351,6 +367,11 @@ class _AddPersonSheetState extends ConsumerState<AddPersonSheet> {
                 labelText: 'Ad soyad',
                 errorText: _nameError,
                 counterText: '',
+                suffixIcon: IconButton(
+                  tooltip: 'Rehberden seç',
+                  icon: const Icon(Icons.contacts_outlined),
+                  onPressed: _busy ? null : _pickContact,
+                ),
               ),
               onSubmitted: (_) => _openPrivate(),
             ),

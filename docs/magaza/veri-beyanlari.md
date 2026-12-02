@@ -89,4 +89,6 @@ iOS için ayrıca: privacy manifest (`PrivacyInfo.xcprivacy`), Apple ile giriş.
 
 E-postayla gelen silme talepleri: `functions/scripts/deleteAccount.js`.
 
+Rehber: uygulama rehber iznini (`READ_CONTACTS`) **istemez**. "Uygulaması olmayan biri" alanındaki rehber düğmesi telefonun kendi kişi seçicisini açar; yalnızca kullanıcının seçtiği kişinin adı alana yazılır (`lib/features/ledger/presentation/contact_picker.dart`). Telefon numarası kullanılmaz, saklanmaz; ad, kullanıcının yazdığı özel defter adı olarak saklanır.
+
 Erişim hakkı (KVKK md. 11): kullanıcı Profil > Verilerimi indir ile uygulamanın okuyabildiği verisini tek dosya olarak alır (`lib/features/profile/data_export.dart`). Dosya, içermediği verileri ve nedenlerini de yazar.

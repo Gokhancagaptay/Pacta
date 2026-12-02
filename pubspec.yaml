@@ -34,6 +34,7 @@ dependencies:
   url_launcher: ^6.3.2
   pdf: ^3.13.1
   local_auth: ^3.0.2
+  flutter_native_contact_picker: ^0.0.13
 
 dev_dependencies:
   flutter_test:
