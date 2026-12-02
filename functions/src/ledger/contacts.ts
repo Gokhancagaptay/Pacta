@@ -2,7 +2,8 @@ import {randomInt} from "node:crypto";
 import {FieldValue} from "firebase-admin/firestore";
 import {onCall} from "firebase-functions/v2/https";
 import {z} from "zod";
-import {admin, db} from "../common/firebase";
+import {UserRecord} from "firebase-admin/auth";
+import {auth, db} from "../common/firebase";
 import {deleteQuery} from "../common/queries";
 import {
   OPTS,
@@ -86,9 +87,9 @@ export async function uidForCode(uid: string, raw: string): Promise<string> {
  * @return {Promise<string>} Kullanıcı.
  */
 export async function uidForEmail(email: string): Promise<string> {
-  let user: admin.auth.UserRecord;
+  let user: UserRecord;
   try {
-    user = await admin.auth().getUserByEmail(email.trim().toLowerCase());
+    user = await auth().getUserByEmail(email.trim().toLowerCase());
   } catch (error) {
     if ((error as {code?: string}).code === "auth/user-not-found") {
       fail("not-found",
@@ -120,7 +121,7 @@ export interface AuthInfo {
  */
 export async function authInfo(uid: string): Promise<AuthInfo | null> {
   try {
-    const user = await admin.auth().getUser(uid);
+    const user = await auth().getUser(uid);
     const byPhone = user.providerData.some((p) => p.providerId === "phone");
     return {
       email: user.email ?? null,

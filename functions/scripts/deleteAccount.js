@@ -16,7 +16,7 @@
 // Hizmet hesabı anahtarı kullanılacaksa GOOGLE_APPLICATION_CREDENTIALS
 // ile verin; anahtar dosyasını asla depoya koymayın.
 
-const {admin, db} = require("../lib/common/firebase.js");
+const {auth, db} = require("../lib/common/firebase.js");
 const {removeAccount} = require("../lib/ledger/account.js");
 
 async function main() {
@@ -27,7 +27,7 @@ async function main() {
   }
   let user;
   try {
-    user = await admin.auth().getUserByEmail(email.trim().toLowerCase());
+    user = await auth().getUserByEmail(email.trim().toLowerCase());
   } catch (error) {
     if (error.code === "auth/user-not-found") {
       console.log("Bu e-postayla kayıtlı hesap yok.");

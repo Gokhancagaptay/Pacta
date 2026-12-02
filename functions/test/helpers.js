@@ -1,5 +1,6 @@
 // Emulator testlerinin ortak parçaları. Dosyalar aynı veritabanını
 // sıfırladığı için sırayla çalışır (package.json: --test-concurrency=1).
+const {getAuth} = require("firebase-admin/auth");
 const {after, before, beforeEach} = require("node:test");
 const assert = require("node:assert/strict");
 const {randomUUID} = require("node:crypto");
@@ -80,7 +81,7 @@ function useEmulator() {
         `http://${authHost}/emulator/v1/projects/demo-pacta/accounts`,
         {method: "DELETE"},
       );
-      const auth = require("firebase-admin").auth();
+      const auth = getAuth();
       await Promise.all([
         auth.createUser(
           {uid: "ali", email: "ali@example.com", emailVerified: true}),

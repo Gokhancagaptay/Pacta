@@ -1,5 +1,6 @@
 // Web onayı: uygulaması olmayan karşı taraf özel defterdeki kaydı
 // e-postasını doğrulayarak onaylar, itiraz eder ya da reddeder.
+const {getAuth} = require("firebase-admin/auth");
 const {describe, it} = require("node:test");
 const assert = require("node:assert/strict");
 const {
@@ -54,7 +55,7 @@ async function request(ledgerId, entryId, extra = {}) {
 }
 
 async function createGuest() {
-  await require("firebase-admin").auth().createUser({
+  await getAuth().createUser({
     uid: guest.uid, email: guest.email.toLowerCase(), emailVerified: true,
   });
 }
@@ -197,7 +198,7 @@ describe("respondWebConfirmation", () => {
       assert.equal(notes.size, 1);
       assert.match(notes.docs[0].get("message"), /Ahmet kaydı web'de onayladı/);
 
-      await assert.rejects(require("firebase-admin").auth().getUser("misafir"),
+      await assert.rejects(getAuth().getUser("misafir"),
         (e) => e.code === "auth/user-not-found");
       assert.equal((await db.doc("webGuests/misafir").get()).exists, false);
 
@@ -250,7 +251,7 @@ describe("respondWebConfirmation", () => {
       {uid: "ayse", email: "ayse@example.com"});
     await web(fns.respondWebConfirmation, {token, action: "confirm"},
       {uid: "ayse", email: "ayse@example.com"});
-    await require("firebase-admin").auth().getUser("ayse");
+    await getAuth().getUser("ayse");
     assert.equal((await db.doc("users/ayse").get()).exists, true);
   });
 });
@@ -267,7 +268,7 @@ describe("temizlik", () => {
     const res = await runMaintenance(new Date(Date.now() + 45 * DAY));
     assert.equal(res.web, 2);
     assert.equal((await db.collection("webRequests").get()).size, 0);
-    await assert.rejects(require("firebase-admin").auth().getUser("misafir"),
+    await assert.rejects(getAuth().getUser("misafir"),
       (e) => e.code === "auth/user-not-found");
   });
 
@@ -341,7 +342,7 @@ describe("sertleştirme", () => {
   });
 
   it("bir defterin tarafı olan hesap misafir diye silinmez", async () => {
-    const auth = require("firebase-admin").auth();
+    const auth = getAuth();
     await auth.createUser({uid: "hayalet", email: "h@example.com",
       emailVerified: true});
     await db.doc("webGuests/hayalet").set({createdAt: new Date()});
